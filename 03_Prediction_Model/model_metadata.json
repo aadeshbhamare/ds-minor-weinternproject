@@ -1,0 +1,628 @@
+{
+  "model_name": "GradientBoostingClassifier (CV-Tuned)",
+  "best_params": {
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "n_estimators": 80,
+    "subsample": 0.8
+  },
+  "optimal_threshold": 0.185,
+  "risk_bands": {
+    "low_max": 0.2,
+    "medium_max": 0.4
+  },
+  "feature_cols": [
+    "route",
+    "origin",
+    "destination",
+    "carrier",
+    "aircraft_type",
+    "condition",
+    "flight_distance_km",
+    "precipitation_mm",
+    "visibility_km",
+    "wind_speed_kmh",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "month_sin",
+    "month_cos",
+    "is_monsoon"
+  ],
+  "cat_cols": [
+    "route",
+    "origin",
+    "destination",
+    "carrier",
+    "aircraft_type",
+    "condition"
+  ],
+  "num_cols": [
+    "flight_distance_km",
+    "precipitation_mm",
+    "visibility_km",
+    "wind_speed_kmh",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "month_sin",
+    "month_cos",
+    "is_monsoon"
+  ],
+  "weather_defaults": {
+    "Clear": {
+      "precipitation_mm": 0.0,
+      "visibility_km": 10.5,
+      "wind_speed_kmh": 14.9
+    },
+    "Cloudy": {
+      "precipitation_mm": 0.0,
+      "visibility_km": 10.5,
+      "wind_speed_kmh": 15.5
+    },
+    "Fog": {
+      "precipitation_mm": 0.0,
+      "visibility_km": 0.8,
+      "wind_speed_kmh": 12.0
+    },
+    "Rain": {
+      "precipitation_mm": 4.5,
+      "visibility_km": 3.7,
+      "wind_speed_kmh": 15.4
+    },
+    "Thunderstorm": {
+      "precipitation_mm": 17.8,
+      "visibility_km": 3.8,
+      "wind_speed_kmh": 40.2
+    }
+  },
+  "route_carriers": {
+    "AMD - BOM": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "AMD - DEL": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "BLR - BOM": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "BLR - DEL": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "BLR - HYD": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "BLR - MAA": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "BOM - AMD": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "BOM - BLR": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "BOM - DEL": [
+      "Demo Air Three",
+      "Demo Air Two"
+    ],
+    "BOM - HYD": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "CCU - DEL": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "CCU - MAA": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "DEL - AMD": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "DEL - BLR": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "DEL - BOM": [
+      "Demo Air Three",
+      "Demo Air Two"
+    ],
+    "DEL - CCU": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "HYD - BLR": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "HYD - BOM": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "HYD - MAA": [
+      "Demo Air Three",
+      "Demo Air Two"
+    ],
+    "HYD - PNQ": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "MAA - BLR": [
+      "Demo Air One",
+      "Demo Air Three"
+    ],
+    "MAA - CCU": [
+      "Demo Air One",
+      "Demo Air Two"
+    ],
+    "MAA - HYD": [
+      "Demo Air Three",
+      "Demo Air Two"
+    ],
+    "PNQ - HYD": [
+      "Demo Air One",
+      "Demo Air Three"
+    ]
+  },
+  "route_carrier_aircraft": {
+    "AMD - BOM": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Two": [
+        "Boeing 737-800"
+      ]
+    },
+    "AMD - DEL": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ]
+    },
+    "BLR - BOM": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A321neo"
+      ]
+    },
+    "BLR - DEL": {
+      "Demo Air One": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Three": [
+        "Boeing 737-800"
+      ]
+    },
+    "BLR - HYD": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Two": [
+        "Boeing 737-800"
+      ]
+    },
+    "BLR - MAA": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ]
+    },
+    "BOM - AMD": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A321neo"
+      ]
+    },
+    "BOM - BLR": {
+      "Demo Air One": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Two": [
+        "Airbus A320neo"
+      ]
+    },
+    "BOM - DEL": {
+      "Demo Air Three": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A320neo"
+      ]
+    },
+    "BOM - HYD": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Three": [
+        "Airbus A320neo"
+      ]
+    },
+    "CCU - DEL": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Two": [
+        "Boeing 737-800"
+      ]
+    },
+    "CCU - MAA": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A321neo"
+      ]
+    },
+    "DEL - AMD": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Three": [
+        "Airbus A320neo"
+      ]
+    },
+    "DEL - BLR": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ]
+    },
+    "DEL - BOM": {
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Two": [
+        "Boeing 737-800"
+      ]
+    },
+    "DEL - CCU": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A321neo"
+      ]
+    },
+    "HYD - BLR": {
+      "Demo Air One": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Two": [
+        "Airbus A320neo"
+      ]
+    },
+    "HYD - BOM": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ]
+    },
+    "HYD - MAA": {
+      "Demo Air Three": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Two": [
+        "Airbus A320neo"
+      ]
+    },
+    "HYD - PNQ": {
+      "Demo Air One": [
+        "Boeing 737-800"
+      ],
+      "Demo Air Three": [
+        "Airbus A320neo"
+      ]
+    },
+    "MAA - BLR": {
+      "Demo Air One": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Three": [
+        "Boeing 737-800"
+      ]
+    },
+    "MAA - CCU": {
+      "Demo Air One": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Two": [
+        "Airbus A320neo"
+      ]
+    },
+    "MAA - HYD": {
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ],
+      "Demo Air Two": [
+        "Boeing 737-800"
+      ]
+    },
+    "PNQ - HYD": {
+      "Demo Air One": [
+        "Airbus A320neo"
+      ],
+      "Demo Air Three": [
+        "Airbus A321neo"
+      ]
+    }
+  },
+  "route_meta": {
+    "AMD - BOM": {
+      "origin": "AMD",
+      "destination": "BOM",
+      "origin_city": "Ahmedabad",
+      "destination_city": "Mumbai",
+      "flight_distance_km": 445.0
+    },
+    "AMD - DEL": {
+      "origin": "AMD",
+      "destination": "DEL",
+      "origin_city": "Ahmedabad",
+      "destination_city": "Delhi",
+      "flight_distance_km": 760.0
+    },
+    "BLR - BOM": {
+      "origin": "BLR",
+      "destination": "BOM",
+      "origin_city": "Bengaluru",
+      "destination_city": "Mumbai",
+      "flight_distance_km": 835.0
+    },
+    "BLR - DEL": {
+      "origin": "BLR",
+      "destination": "DEL",
+      "origin_city": "Bengaluru",
+      "destination_city": "Delhi",
+      "flight_distance_km": 1710.0
+    },
+    "BLR - HYD": {
+      "origin": "BLR",
+      "destination": "HYD",
+      "origin_city": "Bengaluru",
+      "destination_city": "Hyderabad",
+      "flight_distance_km": 455.0
+    },
+    "BLR - MAA": {
+      "origin": "BLR",
+      "destination": "MAA",
+      "origin_city": "Bengaluru",
+      "destination_city": "Chennai",
+      "flight_distance_km": 270.0
+    },
+    "BOM - AMD": {
+      "origin": "BOM",
+      "destination": "AMD",
+      "origin_city": "Mumbai",
+      "destination_city": "Ahmedabad",
+      "flight_distance_km": 445.0
+    },
+    "BOM - BLR": {
+      "origin": "BOM",
+      "destination": "BLR",
+      "origin_city": "Mumbai",
+      "destination_city": "Bengaluru",
+      "flight_distance_km": 835.0
+    },
+    "BOM - DEL": {
+      "origin": "BOM",
+      "destination": "DEL",
+      "origin_city": "Mumbai",
+      "destination_city": "Delhi",
+      "flight_distance_km": 1140.0
+    },
+    "BOM - HYD": {
+      "origin": "BOM",
+      "destination": "HYD",
+      "origin_city": "Mumbai",
+      "destination_city": "Hyderabad",
+      "flight_distance_km": 620.0
+    },
+    "CCU - DEL": {
+      "origin": "CCU",
+      "destination": "DEL",
+      "origin_city": "Kolkata",
+      "destination_city": "Delhi",
+      "flight_distance_km": 1310.0
+    },
+    "CCU - MAA": {
+      "origin": "CCU",
+      "destination": "MAA",
+      "origin_city": "Kolkata",
+      "destination_city": "Chennai",
+      "flight_distance_km": 1390.0
+    },
+    "DEL - AMD": {
+      "origin": "DEL",
+      "destination": "AMD",
+      "origin_city": "Delhi",
+      "destination_city": "Ahmedabad",
+      "flight_distance_km": 760.0
+    },
+    "DEL - BLR": {
+      "origin": "DEL",
+      "destination": "BLR",
+      "origin_city": "Delhi",
+      "destination_city": "Bengaluru",
+      "flight_distance_km": 1710.0
+    },
+    "DEL - BOM": {
+      "origin": "DEL",
+      "destination": "BOM",
+      "origin_city": "Delhi",
+      "destination_city": "Mumbai",
+      "flight_distance_km": 1140.0
+    },
+    "DEL - CCU": {
+      "origin": "DEL",
+      "destination": "CCU",
+      "origin_city": "Delhi",
+      "destination_city": "Kolkata",
+      "flight_distance_km": 1310.0
+    },
+    "HYD - BLR": {
+      "origin": "HYD",
+      "destination": "BLR",
+      "origin_city": "Hyderabad",
+      "destination_city": "Bengaluru",
+      "flight_distance_km": 455.0
+    },
+    "HYD - BOM": {
+      "origin": "HYD",
+      "destination": "BOM",
+      "origin_city": "Hyderabad",
+      "destination_city": "Mumbai",
+      "flight_distance_km": 620.0
+    },
+    "HYD - MAA": {
+      "origin": "HYD",
+      "destination": "MAA",
+      "origin_city": "Hyderabad",
+      "destination_city": "Chennai",
+      "flight_distance_km": 510.0
+    },
+    "HYD - PNQ": {
+      "origin": "HYD",
+      "destination": "PNQ",
+      "origin_city": "Hyderabad",
+      "destination_city": "Pune",
+      "flight_distance_km": 495.0
+    },
+    "MAA - BLR": {
+      "origin": "MAA",
+      "destination": "BLR",
+      "origin_city": "Chennai",
+      "destination_city": "Bengaluru",
+      "flight_distance_km": 270.0
+    },
+    "MAA - CCU": {
+      "origin": "MAA",
+      "destination": "CCU",
+      "origin_city": "Chennai",
+      "destination_city": "Kolkata",
+      "flight_distance_km": 1390.0
+    },
+    "MAA - HYD": {
+      "origin": "MAA",
+      "destination": "HYD",
+      "origin_city": "Chennai",
+      "destination_city": "Hyderabad",
+      "flight_distance_km": 510.0
+    },
+    "PNQ - HYD": {
+      "origin": "PNQ",
+      "destination": "HYD",
+      "origin_city": "Pune",
+      "destination_city": "Hyderabad",
+      "flight_distance_km": 495.0
+    }
+  },
+  "test_metrics": [
+    {
+      "Model": "Naive Baseline (Majority Class)",
+      "Threshold": 0.5,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1-Score": 0.0,
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.16455696202531644,
+      "Brier Score": 0.16455696202531644
+    },
+    {
+      "Model": "Logistic Regression (Baseline)",
+      "Threshold": 0.5,
+      "Precision": 0.5961538461538461,
+      "Recall": 0.10839160839160839,
+      "F1-Score": 0.1834319526627219,
+      "ROC-AUC": 0.6617644579937967,
+      "PR-AUC": 0.3306804160885588,
+      "Brier Score": 0.1273390224404865
+    },
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "Threshold": 0.5,
+      "Precision": 0.26107226107226106,
+      "Recall": 0.5874125874125874,
+      "F1-Score": 0.36148466917697686,
+      "ROC-AUC": 0.661946266543374,
+      "PR-AUC": 0.32962062777510415,
+      "Brier Score": 0.22305038902936306
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "Threshold": 0.5,
+      "Precision": 0.27582938388625594,
+      "Recall": 0.5087412587412588,
+      "F1-Score": 0.35771358328211433,
+      "ROC-AUC": 0.6559405642566799,
+      "PR-AUC": 0.327508361389502,
+      "Brier Score": 0.21341084815173636
+    },
+    {
+      "Model": "Gradient Boosting (Default)",
+      "Threshold": 0.5,
+      "Precision": 0.6,
+      "Recall": 0.0944055944055944,
+      "F1-Score": 0.16314199395770393,
+      "ROC-AUC": 0.6619712501685642,
+      "PR-AUC": 0.3357904857538165,
+      "Brier Score": 0.1272068022414584
+    },
+    {
+      "Model": "Logistic Regression (Tuned Thr)",
+      "Threshold": 0.185,
+      "Precision": 0.28557013118062563,
+      "Recall": 0.49475524475524474,
+      "F1-Score": 0.3621241202815099,
+      "ROC-AUC": 0.6617644579937967,
+      "PR-AUC": 0.3306804160885588,
+      "Brier Score": 0.1273390224404865
+    },
+    {
+      "Model": "Gradient Boosting (Tuned, thr=0.50)",
+      "Threshold": 0.5,
+      "Precision": 0.5824175824175825,
+      "Recall": 0.09265734265734266,
+      "F1-Score": 0.15987933634992457,
+      "ROC-AUC": 0.6609276570536902,
+      "PR-AUC": 0.3422199713994042,
+      "Brier Score": 0.12675014481487698
+    },
+    {
+      "Model": "Gradient Boosting (Tuned, Optimal Thr)",
+      "Threshold": 0.185,
+      "Precision": 0.2907488986784141,
+      "Recall": 0.46153846153846156,
+      "F1-Score": 0.3567567567567568,
+      "ROC-AUC": 0.6609276570536902,
+      "PR-AUC": 0.3422199713994042,
+      "Brier Score": 0.12675014481487698
+    }
+  ],
+  "training_rows_full": 17376,
+  "heldout_test_rows": 3476,
+  "positive_rate": 0.1647
+}
