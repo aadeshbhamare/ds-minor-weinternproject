@@ -2,6 +2,11 @@
 
 **Weintern Internship Project Programme — Track 4 | Data Analytics | Project 1**
 
+[![Live Streamlit App](https://img.shields.io/badge/Streamlit-Live%20App-075954?style=for-the-badge&logo=streamlit)](https://ds-minor-weinternproject-8gzepspnccl3bptctanesj.streamlit.app/)
+
+- **Live Deployed App**: https://ds-minor-weinternproject-8gzepspnccl3bptctanesj.streamlit.app/
+- **Repository**: https://github.com/aadeshbhamare/ds-minor-weinternproject
+
 An end-to-end data cleaning, exploratory data analysis, predictive modelling, and interactive Streamlit forecasting app that estimates the probability of a flight departure delay exceeding 30 minutes using cyclical time encodings, route/carrier descriptors, and airport weather conditions.
 
 ## Project Structure
@@ -32,7 +37,10 @@ streamlit run 03_Prediction_Model/app.py
 
 ## Deploy Live on Streamlit Community Cloud
 
-1. Push this repository (`Minor_team_project_weintern`) to GitHub.
+The app is live at: **https://ds-minor-weinternproject-8gzepspnccl3bptctanesj.streamlit.app/**
+
+To redeploy your own fork:
+1. Push this repository to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
-3. Click **Create app** → select your repository & branch (`main`) → set **Main file path** to `03_Prediction_Model/app.py` → click **Deploy**.
+3. Click **Create app** → select `aadeshbhamare/ds-minor-weinternproject`, branch `main`, and **Main file path** `03_Prediction_Model/app.py` → click **Deploy**.
 

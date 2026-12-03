@@ -39,7 +39,7 @@ To turn these patterns into an actionable traveler tool:
 - **Evaluation (Held-Out Test Set, `n = 3,476`)**:
   - Outperforms Naive and Logistic Regression baselines on **PR-AUC (`0.3422`)** and **Brier Score (`0.1268`)**, with **ROC-AUC = `0.6609`** (95% bootstrap CI `[0.6354, 0.6869]`).
   - With an out-of-fold CV-tuned decision threshold (`0.185`), Recall improves from `9.3%` (at `0.50`) to **`46.2%`** (`F1 = 0.3568`, `Precision = 29.1%`).
-- **Interactive Streamlit App (`03_Prediction_Model/app.py`)**:
+- **Interactive Streamlit App (`03_Prediction_Model/app.py`)** — Live at https://ds-minor-weinternproject-8gzepspnccl3bptctanesj.streamlit.app/:
   - Displays live calibrated delay risk percentage (`Low <20%`, `Medium 20–40%`, `High >=40%`), supports optional live Open-Meteo origin airport weather, recommends lower-risk carrier/hour alternatives, and visualizes route hourly delays, carrier comparisons, and monsoon heatmaps.
 
 ---
