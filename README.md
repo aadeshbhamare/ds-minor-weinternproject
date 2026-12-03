@@ -34,13 +34,3 @@ An end-to-end data cleaning, exploratory data analysis, predictive modelling, an
 pip install -r 03_Prediction_Model/requirements.txt
 streamlit run 03_Prediction_Model/app.py
 ```
-
-## Deploy Live on Streamlit Community Cloud
-
-The app is live at: **https://ds-minor-weinternproject-8gzepspnccl3bptctanesj.streamlit.app/**
-
-To redeploy your own fork:
-1. Push this repository to GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
-3. Click **Create app** → select `aadeshbhamare/ds-minor-weinternproject`, branch `main`, and **Main file path** `03_Prediction_Model/app.py` → click **Deploy**.
-
