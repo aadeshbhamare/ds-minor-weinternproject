@@ -34,3 +34,4 @@ An end-to-end data cleaning, exploratory data analysis, predictive modelling, an
 pip install -r 03_Prediction_Model/requirements.txt
 streamlit run 03_Prediction_Model/app.py
 ```
+
